@@ -13,17 +13,15 @@ import com.searchengine.data.access.DocumentJDBCTemplate;
 import com.searchengine.logic.Document;
 import java.util.List;
 
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.sqlite.SQLiteDataSource;
 
 public class MainApp {
 
     public static void main(String[] args) {
-        ApplicationContext context
-                = new ClassPathXmlApplicationContext("com/searchengine/test/Beans.xml");
-
-        DocumentJDBCTemplate documentJDBCTemplate
-                = (DocumentJDBCTemplate) context.getBean("documentJDBCTemplate");
+        SQLiteDataSource dataSource = new SQLiteDataSource();
+        dataSource.setUrl("jdbc:sqlite:POSTINGDATABASE.db3");
+        DocumentJDBCTemplate documentJDBCTemplate = new DocumentJDBCTemplate();
+        documentJDBCTemplate.setDataSource(dataSource);
 
         System.out.println("------Records Creation--------");
         documentJDBCTemplate.create("ATITLE", "ANID");

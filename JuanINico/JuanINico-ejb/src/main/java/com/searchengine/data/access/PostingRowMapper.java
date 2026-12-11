@@ -8,12 +8,12 @@ package com.searchengine.data.access;
 import com.searchengine.logic.Posting;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import org.springframework.jdbc.core.RowMapper;
+
 /**
  *
  * @author nicoe
  */
-public class PostingRowMapper implements RowMapper {
+public class PostingRowMapper implements JdbcAccess.RowMapper<Posting> {
       public Posting mapRow(ResultSet rs, int rowNum) throws SQLException {
       Posting posting = new Posting();
       posting.setDocumentId(rs.getString("doc_id"));
